@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Kalyan Travels | Official Booking</title>
+    <link rel="canonical" href="https://www.kalyantravels.com">
+    <meta name="description" content="Official booking portal for Kalyan Travels. Book bus tickets from Hyderabad to Bangalore, Eluru, Vijayawada, and Chennai.">
+    
+    <meta property="og:title" content="Kalyan Travels - Book Your Journey">
+    <meta property="og:url" content="https://www.kalyantravels.com">
+    <meta property="og:description" content="Safe and comfortable travel across South India. Book your seats online.">
+    <meta property="og:image" content="https://www.kalyantravels.com/logo.png">
+
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <style>
+        /* --- CSS STYLING --- */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; padding: 0; 
+            background-image: url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=2000'); 
+            background-size: cover; background-position: center; background-attachment: fixed;
+            overflow-x: hidden; padding-bottom: 100px; 
+        }
+
+        .banner { background-color: rgba(0, 68, 204, 0.9); color: white; padding: 10px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.5); width: 100%; z-index: 2000; }
+        .top-banner { position: relative; top: 0; }
+        .bottom-banner { position: fixed; bottom: 0; left: 0; }
+
+        .marquee-content { display: flex; align-items: center; font-family: 'Arial Black', sans-serif; font-size: 26px; text-transform: uppercase; }
+        .marquee-icon { height: 45px; width: 45px; margin: 0 20px; border-radius: 50%; border: 2px solid white; background: white; }
+
+        .container { width: 90%; max-width: 900px; margin: 40px auto; padding: 30px; background-color: rgba(255, 255, 255, 0.95); box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4); border-radius: 15px; }
+        .hidden { display: none; }
+
+        h1, h2 { text-align: center; color: #0044cc; margin-top: 0; }
+        .input-group { margin-bottom: 15px; display: flex; flex-direction: column; }
+        input { padding: 12px; border: 1px solid #ccc; border-radius: 6px; margin-top: 5px; font-size: 16px; }
+        
+        .main-btn { width: 100%; padding: 14px; background: #0044cc; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 18px; font-weight: bold; transition: 0.3s; }
+        .main-btn:hover { background: #002d8a; transform: translateY(-2px); }
+
+        .bus-card { border: 2px solid #ddd; padding: 20px; border-radius: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; background: white; }
+
+        .bus-interior { background: #e0e0e0; padding: 25px; border-radius: 25px; max-width: 350px; margin: 0 auto; border: 5px solid #888; }
+        .steering { text-align: right; font-size: 35px; margin-bottom: 15px; }
+        
+        .seat-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+        .seat { width: 40px; height: 40px; background: white; border: 2px solid #bbb; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px; }
+        .seat.selected { background: #28a745; color: white; border-color: #1e7e34; }
+        .seat.occupied { background: #dc3545; color: white; cursor: not-allowed; opacity: 0.7; }
+        
+        .summary-box { text-align: center; margin-top: 25px; padding-top: 20px; border-top: 1px solid #ddd; }
+        .payment-box { border: 2px dashed #0044cc; padding: 20px; border-radius: 12px; background: #f9f9f9; text-align: center; }
+        .upi-options { display: flex; justify-content: space-around; margin: 20px 0; }
+        .upi-badge { padding: 10px; border: 1px solid #ccc; border-radius: 8px; background: white; width: 80px; font-weight: bold; color: #555; }
+        .qr-mock { width: 150px; height: 150px; background: #333; margin: 15px auto; color: white; display: flex; align-items: center; justify-content: center; font-size: 14px; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <div class="banner top-banner">
+        <marquee behavior="scroll" direction="left" scrollamount="10">
+            <span class="marquee-content">
+                <img src="KALYAN.ico" class="marquee-icon"> KALYAN TRAVELS
+                <img src="favicon.ico" class="marquee-icon"> SAFE JOURNEY 
+                <img src="KALYAN.ico" class="marquee-icon"> BOOK NOW 
+            </span>
+        </marquee>
+    </div>
+
+    <div id="page-login" class="container">
+        <h1>Admin Dashboard</h1>
+        <form id="loginForm">
+            <div class="input-group">
+                <label>Passenger Name</label>
+                <input type="text" id="user-name" placeholder="Enter full name" required>
+            </div>
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" id="user-email" placeholder="Enter email" required>
+            </div>
+            <button type="submit" class="main-btn">Log In & View Buses</button>
+        </form>
+    </div>
+
+    <div id="page-buses" class="container hidden">
+        <h2>Available Bus Routes</h2>
+        <div class="bus-card">
+            <div><h3>Hyderabad ➔ Bangalore</h3><p>Kalyan Express | ₹1200</p></div>
+            <button class="main-btn" style="width: auto; padding: 10px 20px;" onclick="initSeatMap('Hyderabad to Bangalore', 1200)">Select Seats</button>
+        </div>
+        <div class="bus-card">
+            <div><h3>Hyderabad ➔ Eluru</h3><p>Kalyan Express | ₹1200</p></div>
+            <button class="main-btn" style="width: auto; padding: 10px 20px;" onclick="initSeatMap('Hyderabad to Eluru', 1200)">Select Seats</button>
+        </div>
+        <div class="bus-card">
+            <div><h3>Hyderabad ➔ VIJAYAWADA</h3><p>Kalyan Express | ₹1200</p></div>
+            <button class="main-btn" style="width: auto; padding: 10px 20px;" onclick="initSeatMap('Hyderabad to Vijayawada', 1200)">Select Seats</button>
+        </div>
+        <div class="bus-card">
+            <div><h3>Hyderabad ➔ CHENNAI</h3><p>Kalyan Express | ₹1200</p></div>
+            <button class="main-btn" style="width: auto; padding: 10px 20px;" onclick="initSeatMap('Hyderabad to Chennai', 1200)">Select Seats</button>
+        </div>
+    </div>
+
+    <div id="page-seats" class="container hidden">
+        <h2 id="current-bus-name">Bus Seats</h2>
+        <div class="bus-interior">
+            <div class="steering">🎡</div>
+            <div class="seat-grid" id="seatGrid"></div>
+        </div>
+        <div class="summary-box">
+            <p>Selected Seats: <span id="seat-count">0</span></p>
+            <h3 style="color: #28a745;">Total: ₹<span id="total-price">0</span></h3>
+            <button class="main-btn" onclick="showPayment()">Confirm & Pay</button>
+        </div>
+    </div>
+
+    <div id="page-payment" class="container hidden">
+        <h2>Payment Details (UPI)</h2>
+        <div class="payment-box">
+            <p>Booking for: <b id="pay-name"></b></p>
+            <p>Route: <b id="pay-bus"></b></p>
+            <p>Seats: <b id="pay-seats-list"></b></p>
+            <hr>
+            <h2 style="color: #d32f2f;">Payable Amount: ₹<span id="pay-amount"></span></h2>
+            
+            <div class="qr-mock">QR CODE<br>SCAN TO PAY</div>
+
+            <div class="upi-options">
+                <div class="upi-badge">G-Pay</div>
+                <div class="upi-badge">PhonePe</div>
+                <div class="upi-badge">Paytm</div>
+            </div>
+
+            <input type="text" placeholder="Enter UPI ID (e.g. user@upi)" style="width:80%; padding:12px; margin-bottom:15px;">
+            <button class="main-btn" onclick="finalSuccess()">Verify & Pay Now</button>
+        </div>
+    </div>
+
+    <div class="banner bottom-banner">
+        <marquee behavior="scroll" direction="right" scrollamount="12">
+            <span class="marquee-content">
+                <img src="KALYAN.ico" class="marquee-icon"> KALYAN TRAVELS
+                <img src="favicon.ico" class="marquee-icon">SAFE JOURNEY
+                <img src="KALYAN.ico" class="marquee-icon"> BOOK NOW
+            </span>
+        </marquee>
+    </div>
+
+    <script>
+        let selectedSeats = [];
+        let pricePerSeat = 0;
+        let busNameGlobal = "";
+
+        // LOGIN TO BUS LIST
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('page-login').classList.add('hidden');
+            document.getElementById('page-buses').classList.remove('hidden');
+        });
+
+        // BUS LIST TO SEAT MAP
+        function initSeatMap(busName, price) {
+            busNameGlobal = busName;
+            pricePerSeat = price;
+            selectedSeats = [];
+            document.getElementById('current-bus-name').innerText = busName + " (50 Sleeper)";
+            
+            const grid = document.getElementById('seatGrid');
+            grid.innerHTML = ''; 
+
+            for (let i = 1; i <= 50; i++) {
+                const seat = document.createElement('div');
+                seat.className = 'seat';
+                seat.innerText = i;
+                
+                if ([4, 9, 14, 21, 22, 35, 48].includes(i)) {
+                    seat.classList.add('occupied');
+                } else {
+                    seat.onclick = function() { toggleSeatSelection(this, i); };
+                }
+                grid.appendChild(seat);
+            }
+            document.getElementById('page-buses').classList.add('hidden');
+            document.getElementById('page-seats').classList.remove('hidden');
+        }
+
+        // SELECTING SEATS
+        function toggleSeatSelection(element, seatNum) {
+            if (element.classList.contains('selected')) {
+                element.classList.remove('selected');
+                selectedSeats = selectedSeats.filter(id => id !== seatNum);
+            } else {
+                element.classList.add('selected');
+                selectedSeats.push(seatNum);
+            }
+            document.getElementById('seat-count').innerText = selectedSeats.length;
+            document.getElementById('total-price').innerText = selectedSeats.length * pricePerSeat;
+        }
+
+        // SEAT MAP TO PAYMENT
+        function showPayment() {
+            if (selectedSeats.length === 0) {
+                alert("Please select at least one seat!");
+                return;
+            }
+            document.getElementById('page-seats').classList.add('hidden');
+            document.getElementById('page-payment').classList.remove('hidden');
+            
+            document.getElementById('pay-name').innerText = document.getElementById('user-name').value;
+            document.getElementById('pay-bus').innerText = busNameGlobal;
+            document.getElementById('pay-seats-list').innerText = selectedSeats.sort((a,b)=>a-b).join(', ');
+            document.getElementById('pay-amount').innerText = selectedSeats.length * pricePerSeat;
+        }
+
+        // FINAL SUCCESS (CONNECTED TO BACKEND)
+        async function finalSuccess() {
+            const bookingData = {
+                passengerName: document.getElementById('user-name').value,
+                email: document.getElementById('user-email').value,
+                route: busNameGlobal,
+                seats: selectedSeats,
+                totalAmount: selectedSeats.length * pricePerSeat
+            };
+
+            try {
+                const response = await fetch('/api/book', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(bookingData)
+                });
+
+                if (response.ok) {
+                    alert("Payment Received & Saved to Database!");
+                    location.reload();
+                } else {
+                    alert("Payment successful but database save failed.");
+                }
+            } catch (error) {
+                console.error("Error:", error);
+                alert("Server connection error. Is your Node.js server running?");
+            }
+        }
+    </script>
+</body>
+</html>
